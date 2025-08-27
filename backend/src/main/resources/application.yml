@@ -1,0 +1,125 @@
+spring:
+  application:
+    name: knowledge-platform-backend
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/knowledge_platform
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+  
+  # Flyway Migration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  
+  # Redis Configuration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+# Server Configuration
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api/v1
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:your-secret-key-here-make-it-long-and-secure-in-production}
+  expiration: ${JWT_EXPIRATION:86400000} # 24 hours in milliseconds
+
+# Blockchain Configuration
+blockchain:
+  ethereum:
+    network: ${BLOCKCHAIN_NETWORK:polygon}
+    rpc-url: ${BLOCKCHAIN_RPC_URL:https://polygon-rpc.com}
+    contract-address: ${CONTRACT_ADDRESS:}
+    private-key: ${PRIVATE_KEY:}
+  
+  ipfs:
+    gateway: ${IPFS_GATEWAY:https://ipfs.io/ipfs/}
+    api-url: ${IPFS_API_URL:https://api.ipfs.io}
+
+# ML Service Configuration
+ml:
+  service:
+    url: ${ML_SERVICE_URL:http://localhost:8000}
+    timeout: 30000
+
+# Expert Verification Configuration
+expert:
+  verification:
+    min-experts: ${MIN_EXPERTS:3}
+    consensus-threshold: ${CONSENSUS_THRESHOLD:0.7}
+    reward-amount: ${REWARD_AMOUNT:50}
+
+# Logging Configuration
+logging:
+  level:
+    com.knowledgeplatform: ${LOG_LEVEL:INFO}
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  info:
+    title: Knowledge Platform API
+    description: Decentralized Knowledge Verification Platform API
+    version: 1.0.0
+    contact:
+      name: Knowledge Platform Team
+      email: contact@knowledgeplatform.com
